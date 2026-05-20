@@ -1,0 +1,66 @@
+@prefix ex: <http://example.org/health#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex: a owl:Ontology .
+
+ex:Critical a ex:PatientCondition ;
+    rdfs:label "Critical" ;
+    rdfs:comment "Major complications; unstable vital signs." .
+
+ex:Deceased a ex:PatientCondition ;
+    rdfs:label "Deceased" ;
+    rdfs:comment "Confirmed deceased; details withheld." .
+
+ex:Fair a ex:PatientCondition ;
+    rdfs:label "Fair" ;
+    rdfs:comment "Minor complications; stable vital signs." .
+
+ex:P001 a ex:Patient ;
+    ex:hasAge 22 ;
+    ex:hasBirthDate "2002-07-14"^^xsd:date ;
+    ex:hasCondition ex:Good ;
+    ex:hasGender "M" ;
+    ex:hasName "Teo" .
+
+ex:Serious a ex:PatientCondition ;
+    rdfs:label "Serious" ;
+    rdfs:comment "Acutely ill; vital signs may be unstable." .
+
+ex:TreatedAndTransferred a ex:PatientCondition ;
+    rdfs:label "TreatedAndTransferred" ;
+    rdfs:comment "Treated and moved to another facility." .
+
+ex:Undetermined a ex:PatientCondition ;
+    rdfs:label "Undetermined" ;
+    rdfs:comment "Awaiting evaluation by a physician." .
+
+ex:hasAge a owl:DatatypeProperty ;
+    rdfs:domain ex:Patient ;
+    rdfs:range xsd:integer .
+
+ex:hasBirthDate a owl:DatatypeProperty ;
+    rdfs:domain ex:Patient ;
+    rdfs:range xsd:date .
+
+ex:hasCondition a owl:DatatypeProperty ;
+    rdfs:domain ex:Patient ;
+    rdfs:range ex:PatientCondition .
+
+ex:hasGender a owl:DatatypeProperty ;
+    rdfs:domain ex:Patient ;
+    rdfs:range xsd:string .
+
+ex:hasName a owl:DatatypeProperty ;
+    rdfs:domain ex:Patient ;
+    rdfs:range xsd:string .
+
+ex:Good a ex:PatientCondition ;
+    rdfs:label "Good" ;
+    rdfs:comment "Stable and comfortable with normal vital signs." .
+
+ex:Patient a owl:Class .
+
+ex:PatientCondition a owl:Class .
+
